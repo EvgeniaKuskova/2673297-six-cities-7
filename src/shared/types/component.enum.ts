@@ -11,6 +11,7 @@
   CommentModel: Symbol.for('CommentModel'),
   FavoriteService: Symbol.for('FavoriteService'),
   FavoriteModel: Symbol.for('FavoriteModel'),
+  FavoriteController: Symbol.for('FavoriteController'),
   UserController: Symbol.for('UserController'),
   OfferController: Symbol.for('OfferController'),
   ExceptionFilter: Symbol.for('ExceptionFilter'),

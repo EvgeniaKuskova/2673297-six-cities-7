@@ -3,8 +3,6 @@ import {TokenPayload} from '../../../types/auth/types/TokenPayload.js';
 import {Middleware} from './middleware.interface.js';
 import {NextFunction, Response, Request} from 'express';
 import {jwtVerify} from 'jose';
-import {HttpError} from '../error/http-error.js';
-import {StatusCodes} from 'http-status-codes';
 
 function isTokenPayload(payload: unknown): payload is TokenPayload {
   return (
@@ -34,12 +32,7 @@ export class ParseTokenMiddleware implements Middleware {
         return next();
       }
     } catch {
-
-      return next(new HttpError(
-        StatusCodes.UNAUTHORIZED,
-        'Invalid token',
-        'AuthenticateMiddleware')
-      );
+      return next();
     }
   }
 }
