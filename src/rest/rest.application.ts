@@ -9,6 +9,7 @@ import express, {Express} from 'express';
 import {Controller} from '../shared/libs/rest/controller/controller.interface.js';
 import {ExceptionFilter} from '../shared/libs/rest/exception-filter/exception-filter.interface.js';
 import {ParseTokenMiddleware} from '../shared/libs/rest/middleware/parse-token.middleware.js';
+import cors from 'cors';
 
 @injectable()
 export class RestApplication {
@@ -59,6 +60,7 @@ export class RestApplication {
       express.static(this.config.get('UPLOAD_DIRECTORY'))
     );
     this.server.use(authenticateMiddleware.execute.bind(authenticateMiddleware));
+    this.server.use(cors());
   }
 
   private async _initExceptionFilters() {
